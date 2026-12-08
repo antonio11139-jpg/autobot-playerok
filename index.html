@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoBot Playerok — Бот автовыдачи 24/7, авто-буст в топ и аналитика для Playerok</title>
+  <meta name="description" content="Полная автоматизация продаж на Playerok 24/7 прямо с телефона: мгновенная автовыдача ключей и аккаунтов, автоподтверждение, авто-буст в топ с часами пик, умные автоответы, честная аналитика прибыли и отдельный IP на каждый магазин. От 689 ₽/мес." />
+  <meta name="keywords" content="бот playerok, автовыдача playerok, автоподтверждение playerok, автобуст playerok, бот для продавцов playerok, аналитика playerok" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="AutoBot Playerok — Автоматизация продаж на Playerok 24/7" />
+  <meta property="og:description" content="Написано от продавцов — продавцам. Автовыдача 24/7, авто-буст в топ, умные автоответы, честная аналитика прибыли и отдельный IP на каждый магазин. До 7 магазинов за 689 ₽/мес." />
+  <meta property="og:url" content="https://t.me/zohanshop_bot" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "AutoBot Playerok 24/7",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Telegram, iOS, Android, Web",
+    "description": "Telegram-бот для автоматизации продаж на Playerok: автовыдача 24/7, автоподтверждение, авто-буст в топ, напоминания, умные автоответы и аналитика чистой прибыли.",
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Полный доступ — 30 дней (до 7 магазинов)",
+        "price": "689",
+        "priceCurrency": "RUB"
+      },
+      {
+        "@type": "Offer",
+        "name": "Полный доступ — 90 дней (до 7 магазинов)",
+        "price": "1700",
+        "priceCurrency": "RUB"
+      }
+    ]
+  }
+  </script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #070913;
+      color: #e2e8f0;
+    }
+    .glass {
+      background: rgba(17, 22, 41, 0.72);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .glow-btn {
+      background: linear-gradient(135deg, #06b6d4 0%, #6366f1 55%, #a855f7 100%);
+      box-shadow: 0 10px 30px -8px rgba(99, 102, 241, 0.55);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+    .glow-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 36px -6px rgba(6, 182, 212, 0.6);
+      filter: brightness(1.06);
+    }
+    .hero-radial {
+      background: radial-gradient(circle at 20% 20%, rgba(6, 182, 212, 0.16), transparent 42%),
+                  radial-gradient(circle at 80% 15%, rgba(168, 85, 247, 0.18), transparent 44%),
+                  radial-gradient(circle at 50% 85%, rgba(99, 102, 241, 0.12), transparent 50%);
+    }
+    .tab-active {
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.22), rgba(168, 85, 247, 0.24));
+      border-color: rgba(56, 189, 248, 0.55);
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyan-500/30 selection:text-cyan-100">
+  <!-- Header -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#070913]/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <a href="#top" class="flex items-center gap-3">
+        <img src="data:image/jpeg;base64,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" alt="AutoBot Playerok" class="h-9 w-9 rounded-full border border-cyan-400/40 object-cover" />
+        <div>
+          <div class="text-sm font-bold tracking-tight text-white sm:text-base">AutoBot Playerok</div>
+          <div class="text-[11px] text-cyan-300/90">Автоматизация 24/7</div>
+        </div>
+      </a>
+      <nav class="hidden items-center gap-6 text-sm text-slate-300 md:flex">
+        <a href="#features" class="transition hover:text-white">Возможности</a>
+        <a href="#calc" class="transition hover:text-white">Калькулятор</a>
+        <a href="#pricing" class="transition hover:text-white">Тарифы</a>
+        <a href="#faq" class="transition hover:text-white">FAQ</a>
+      </nav>
+      <a href="https://t.me/zohanshop_bot" target="_blank" rel="noopener noreferrer" class="glow-btn rounded-xl px-4 py-2 text-xs font-semibold text-white sm:text-sm">
+        Открыть бота
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="top" class="hero-radial relative overflow-hidden pt-12 pb-16 sm:pt-16 sm:pb-24">
+    <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-500/10 px-3.5 py-1.5 text-xs font-medium text-cyan-200">
+          <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+          От продавцов — продавцам · Без ПК, прямо с телефона
+        </div>
+        <h1 class="text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl">
+          Продажи на <span class="bg-gradient-to-r from-cyan-400 via-indigo-400 to-purple-400 bg-clip-text text-transparent">Playerok 24/7</span> на полном автопилоте
+        </h1>
+        <p class="mt-4 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+          Мгновенная автовыдача ключей и аккаунтов, автоподтверждение, умный буст в топ, напоминания покупателям и честная аналитика чистой прибыли. Всё написано простым человеческим языком — настраивается за 3 минуты.
+        </p>
+
+        <div class="mt-7 flex flex-wrap items-center gap-3.5">
+          <a href="https://t.me/zohanshop_bot" target="_blank" rel="noopener noreferrer" class="glow-btn inline-flex items-center gap-2 rounded-2xl px-6 py-3.5 text-sm font-bold text-white sm:text-base">
+            ⚡️ Запустить в Telegram
+          </a>
+          <a href="#pricing" class="inline-flex items-center gap-2 rounded-2xl border border-slate-700 bg-slate-900/70 px-6 py-3.5 text-sm font-semibold text-slate-200 transition hover:border-cyan-400/50 hover:text-white sm:text-base">
+            Тарифы от 689 ₽
+          </a>
+        </div>
+
+        <div class="mt-8 grid grid-cols-3 gap-3 sm:max-w-lg">
+          <div class="glass rounded-2xl p-3.5">
+            <div class="text-xl font-extrabold text-white sm:text-2xl">до 7</div>
+            <div class="text-xs text-slate-400">магазинов в 1 тарифе</div>
+          </div>
+          <div class="glass rounded-2xl p-3.5">
+            <div class="text-xl font-extrabold text-cyan-300 sm:text-2xl">6 сек</div>
+            <div class="text-xs text-slate-400">реакция на заказ</div>
+          </div>
+          <div class="glass rounded-2xl p-3.5">
+            <div class="text-xl font-extrabold text-purple-300 sm:text-2xl">Свой IP</div>
+            <div class="text-xs text-slate-400">на каждый магазин</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Telegram Preview -->
+      <div class="lg:col-span-5">
+        <div class="glass mx-auto max-w-md rounded-3xl p-4 shadow-2xl shadow-indigo-950/60">
+          <div class="mb-3 flex items-center justify-between border-b border-slate-800 pb-3">
+            <div class="flex items-center gap-2.5">
+              <img src="data:image/jpeg;base64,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" alt="Bot Icon" class="h-8 w-8 rounded-full object-cover" />
+              <div>
+                <div class="text-xs font-bold text-white">AutoBot Playerok 24/7</div>
+                <div class="text-[11px] text-emerald-400">● онлайн · интерактивное превью</div>
+              </div>
+            </div>
+            <span class="rounded-lg bg-slate-800 px-2 py-0.5 text-[11px] text-slate-300">Telegram</span>
+          </div>
+
+          <div class="mb-3 grid grid-cols-2 gap-1.5" id="preview-tabs">
+            <button type="button" data-preview="delivery" class="tab-active rounded-xl border border-slate-700/80 px-2.5 py-2 text-xs font-semibold transition">🎁 Автовыдача</button>
+            <button type="button" data-preview="boost" class="rounded-xl border border-slate-800 bg-slate-900/70 px-2.5 py-2 text-xs font-semibold text-slate-300 transition hover:text-white">⬆️ Буст в топ</button>
+            <button type="button" data-preview="stats" class="rounded-xl border border-slate-800 bg-slate-900/70 px-2.5 py-2 text-xs font-semibold text-slate-300 transition hover:text-white">📈 Аналитика</button>
+            <button type="button" data-preview="security" class="rounded-xl border border-slate-800 bg-slate-900/70 px-2.5 py-2 text-xs font-semibold text-slate-300 transition hover:text-white">🌐 IP и защита</button>
+          </div>
+
+          <div id="preview-screen" class="min-h-[255px] rounded-2xl bg-[#0b1020] p-4 text-xs leading-relaxed text-slate-200 ring-1 ring-slate-800"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Grid -->
+  <section id="features" class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
+    <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div>
+        <h2 class="text-2xl font-extrabold text-white sm:text-3xl">Всё, что нужно продавцу на Playerok</h2>
+        <p class="mt-2 text-sm text-slate-400 sm:text-base">У каждой кнопки внутри бота есть понятная подсказка и схема связей.</p>
+      </div>
+      <div class="flex flex-wrap gap-2" id="feature-filters">
+        <button type="button" data-cat="all" class="tab-active rounded-xl border border-slate-700 px-3.5 py-1.5 text-xs font-semibold transition">Все (12)</button>
+        <button type="button" data-cat="sales" class="rounded-xl border border-slate-800 bg-slate-900/70 px-3.5 py-1.5 text-xs font-semibold text-slate-300 transition hover:text-white">Выдача и заказы</button>
+        <button type="button" data-cat="growth" class="rounded-xl border border-slate-800 bg-slate-900/70 px-3.5 py-1.5 text-xs font-semibold text-slate-300 transition hover:text-white">Буст и чаты</button>
+        <button type="button" data-cat="analytics" class="rounded-xl border border-slate-800 bg-slate-900/70 px-3.5 py-1.5 text-xs font-semibold text-slate-300 transition hover:text-white">Аналитика и IP</button>
+      </div>
+    </div>
+
+    <div id="features-grid" class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+  </section>
+
+  <!-- Interactive ROI Calculator -->
+  <section id="calc" class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div class="glass rounded-3xl p-6 sm:p-8">
+      <div class="grid items-center gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-6">
+          <h2 class="text-2xl font-extrabold text-white sm:text-3xl">Сколько времени освободит бот?</h2>
+          <p class="mt-2 text-sm text-slate-400">Подвигай ползунки под объём своих продаж — посмотри экономию часов в месяц.</p>
+
+          <div class="mt-6 space-y-5">
+            <div>
+              <div class="mb-2 flex justify-between text-sm">
+                <span class="text-slate-300">Заказов в день (на все магазины)</span>
+                <span id="calc-orders-val" class="font-bold text-cyan-300">15 заказов</span>
+              </div>
+              <input id="calc-orders" type="range" min="3" max="100" value="15" class="h-2 w-full cursor-pointer accent-cyan-400" />
+            </div>
+            <div>
+              <div class="mb-2 flex justify-between text-sm">
+                <span class="text-slate-300">Средний чек заказа</span>
+                <span id="calc-check-val" class="font-bold text-purple-300">250 ₽</span>
+              </div>
+              <input id="calc-check" type="range" min="80" max="2000" step="10" value="250" class="h-2 w-full cursor-pointer accent-purple-400" />
+            </div>
+          </div>
+        </div>
+
+        <div class="grid gap-3.5 sm:grid-cols-2 lg:col-span-6">
+          <div class="rounded-2xl border border-slate-800 bg-[#0b1020] p-5">
+            <div class="text-xs text-slate-400">Экономия времени в месяц</div>
+            <div id="calc-hours" class="mt-1.5 text-3xl font-extrabold text-cyan-300">~30 ч</div>
+            <div class="mt-1 text-xs text-slate-400">на выдаче, ответах и пингах</div>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-[#0b1020] p-5">
+            <div class="text-xs text-slate-400">Окупаемость тарифа (689 ₽)</div>
+            <div id="calc-payback" class="mt-1.5 text-3xl font-extrabold text-emerald-400">3 заказа</div>
+            <div class="mt-1 text-xs text-slate-400">дальше бот работает в плюс</div>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-[#0b1020] p-5 sm:col-span-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="text-xs text-slate-400">Ориентировочный оборот на автопилоте / мес</div>
+                <div id="calc-rev" class="mt-1 text-2xl font-extrabold text-white">112 500 ₽</div>
+              </div>
+              <a href="https://t.me/zohanshop_bot" target="_blank" rel="noopener noreferrer" class="glow-btn rounded-xl px-4 py-2.5 text-xs font-bold text-white">
+                Подключить сейчас →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-20">
+    <div class="text-center">
+      <h2 class="text-2xl font-extrabold text-white sm:text-4xl">Прозрачные тарифы без скрытых доплат</h2>
+      <p class="mt-2.5 text-sm text-slate-400 sm:text-base">Все модули открыты сразу — без урезанных версий. До 7 магазинов Playerok в одной панели.</p>
+    </div>
+
+    <div class="mt-10 grid gap-6 md:grid-cols-2">
+      <!-- 30 days -->
+      <div class="glass flex flex-col justify-between rounded-3xl p-7">
+        <div>
+          <div class="text-sm font-semibold text-cyan-300">Полный доступ · 30 дней</div>
+          <div class="mt-3 flex items-baseline gap-2">
+            <span class="text-4xl font-extrabold text-white">689 ₽</span>
+            <span class="text-sm text-slate-400">/ 30 дней</span>
+          </div>
+          <ul class="mt-6 space-y-3 text-sm text-slate-300">
+            <li>✅ До <b>7 магазинов Playerok</b> в одном боте</li>
+            <li>✅ <b>Все модули открыты</b>: автовыдача, буст, пинги, автоответы, аналитика и CSV</li>
+            <li>✅ <b>Отдельный быстрый IP</b> на каждый магазин с автозаменой</li>
+            <li>✅ Оплата через <b>ЮMoney</b>, СБП и карты РФ · поддержка <b>@entoniq</b></li>
+          </ul>
+        </div>
+        <button type="button" data-open-pay="30" class="mt-8 block w-full rounded-2xl border border-cyan-400/50 bg-cyan-500/15 py-3.5 text-center text-sm font-bold text-cyan-200 transition hover:bg-cyan-500/25 hover:text-white">
+          🟣 Оплатить 30 дней — 689 ₽
+        </button>
+      </div>
+
+      <!-- 90 days -->
+      <div class="glass relative flex flex-col justify-between rounded-3xl border-purple-500/50 p-7 shadow-xl shadow-purple-950/40">
+        <div class="absolute -top-3.5 right-6 rounded-full bg-gradient-to-r from-cyan-500 to-purple-500 px-3.5 py-1 text-xs font-bold text-white">
+          🔥 Выгода 367 ₽
+        </div>
+        <div>
+          <div class="text-sm font-semibold text-purple-300">Полный доступ · 90 дней</div>
+          <div class="mt-3 flex items-baseline gap-2">
+            <span class="text-4xl font-extrabold text-white">1 700 ₽</span>
+            <span class="text-sm text-slate-400">/ 90 дней (~567 ₽/мес)</span>
+          </div>
+          <ul class="mt-6 space-y-3 text-sm text-slate-300">
+            <li>✅ До <b>7 магазинов Playerok</b> в одном боте</li>
+            <li>✅ <b>Все модули открыты</b> без ограничений + все будущие обновления</li>
+            <li>✅ <b>Отдельный быстрый IP</b> на каждый магазин с автозаменой</li>
+            <li>✅ Оплата через <b>ЮMoney</b>, СБП, карты РФ, SberPay и T-Pay (ЮKassa)</li>
+          </ul>
+        </div>
+        <button type="button" data-open-pay="90" class="glow-btn mt-8 block w-full rounded-2xl py-3.5 text-center text-sm font-bold text-white">
+          🟣 Оплатить 90 дней — 1 700 ₽
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
+    <h2 class="text-center text-2xl font-extrabold text-white sm:text-3xl">Частые вопросы</h2>
+    <div id="faq-list" class="mt-8 space-y-3"></div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 py-10">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-center sm:flex-row sm:px-6 sm:text-left">
+      <div class="flex items-center gap-3">
+        <img src="data:image/jpeg;base64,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" alt="AutoBot Playerok" class="h-8 w-8 rounded-full object-cover" />
+        <div>
+          <div class="text-sm font-bold text-white">AutoBot Playerok 24/7</div>
+          <div class="text-xs text-slate-400">Автоматизация продаж для продавцов Playerok</div>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-4 text-xs text-slate-400">
+        <a href="https://t.me/zohanshop_bot" target="_blank" rel="noopener noreferrer" class="text-cyan-300 transition hover:text-white">Запустить бота</a>
+        <a href="https://t.me/entoniq" target="_blank" rel="noopener noreferrer" class="transition hover:text-white">Поддержка: @entoniq</a>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- Payment Modal (ЮMoney / СБП / Карты РФ -> Telegram deep-link) -->
+  <div id="pay-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="glass relative w-full max-w-md rounded-3xl p-6 shadow-2xl">
+      <button type="button" id="pay-modal-close" class="absolute right-4 top-4 rounded-xl bg-slate-800/80 px-2.5 py-1 text-xs font-bold text-slate-300 transition hover:text-white">✕</button>
+      <div class="inline-flex items-center gap-2 rounded-full border border-purple-400/35 bg-purple-500/15 px-3 py-1 text-xs font-semibold text-purple-200">
+        🟣 ЮMoney · СБП · Карты РФ · ЮKassa
+      </div>
+      <h3 id="pay-modal-title" class="mt-3 text-xl font-extrabold text-white">Оформление подписки — 30 дней</h3>
+      <p id="pay-modal-sub" class="mt-1 text-sm text-slate-300">К оплате: <b class="text-cyan-300">689 ₽</b> · до 7 магазинов · все функции открыты</p>
+
+      <div class="mt-4 space-y-2.5 rounded-2xl border border-slate-800 bg-[#0b1020] p-4 text-xs text-slate-300">
+        <div>1️⃣ Нажми кнопку ниже — откроется бот с уже выбранным тарифом.</div>
+        <div>2️⃣ Выбери удобный способ: <b>кошелёк ЮMoney</b>, <b>СБП</b> или <b>банковскую карту</b>.</div>
+        <div>3️⃣ Сразу после оплаты подписка привяжется к твоему Telegram и откроется авторизация первого магазина.</div>
+      </div>
+
+      <a id="pay-modal-link" href="https://t.me/zohanshop_bot?start=buy_30" target="_blank" rel="noopener noreferrer" class="glow-btn mt-5 block w-full rounded-2xl py-3.5 text-center text-sm font-bold text-white">
+        🟣 Оплатить через ЮMoney / СБП в боте →
+      </a>
+      <p class="mt-3 text-center text-[11px] text-slate-400">Оплата привязывается к твоему Telegram ID автоматически · Поддержка @entoniq</p>
+    </div>
+  </div>
+
+  <script>
+    const PREVIEWS = {
+      delivery: `
+        <div class="font-bold text-cyan-300 mb-2">🎁 Выдача товаров — автопилот 24/7</div>
+        <div class="rounded-xl bg-slate-900/90 p-3 border border-slate-800 space-y-1.5">
+          <div>🧾 <b>Новый заказ</b> · Покупатель: <b>Alexey99</b></div>
+          <div>💰 Сумма: <b>390 ₽</b></div>
+          <div class="text-emerald-400">✅ Приветствие → Ключ из очереди → Заказ выполнен</div>
+          <div class="text-slate-400">🔑 Остаток в очереди: 14 шт. (защита от двойного списания 🟢)</div>
+        </div>
+        <div class="mt-3 text-[11px] text-slate-400">Поддержка .txt, логин:пароль + доп. комментарий через <code>|</code>, предпросмотр следующего ключа и редактор остатков.</div>
+      `,
+      boost: `
+        <div class="font-bold text-purple-300 mb-2">⬆️ Буст в топ — контроль бюджета</div>
+        <div class="rounded-xl bg-slate-900/90 p-3 border border-slate-800 space-y-1.5">
+          <div>├ Статус модуля: <b class="text-emerald-400">🟢 Включён</b></div>
+          <div>├ Часы пик: <b>14:00–16:20; 18:00–21:00 МСК</b></div>
+          <div>└ Лот: <b>место 118 → порог &gt;100</b></div>
+          <div class="text-cyan-300 pt-1">⬆️ Лот поднят в топ · лимит 19 / 100 ₽</div>
+        </div>
+        <div class="mt-3 text-[11px] text-slate-400">Бот следит за реальной позицией в категории и тратит баланс только в заданные минуты и в рамках дневного лимита.</div>
+      `,
+      stats: `
+        <div class="font-bold text-emerald-300 mb-2">📈 Аналитика чистой прибыли (7 дней)</div>
+        <div class="rounded-xl bg-slate-900/90 p-3 border border-slate-800 space-y-1.5">
+          <div>├ Заказов: <b>84</b> (подтв. 76 · ожид. 7 · возвр. 1)</div>
+          <div>├ Выручка: <b>24 650 ₽</b></div>
+          <div>├ Комиссия Playerok + буст: <b>−5 410 ₽</b></div>
+          <div>├ Себестоимость закупки: <b>−4 200 ₽</b></div>
+          <div class="text-emerald-400 font-bold">└ Чистая прибыль: 15 040 ₽</div>
+        </div>
+        <div class="mt-3 text-[11px] text-slate-400">Плюс выгрузка в Excel (CSV, 12 колонок) и ежедневная авто-сводка в удобный час по МСК.</div>
+      `,
+      security: `
+        <div class="font-bold text-cyan-300 mb-2">🌐 Отдельный IP и защита данных</div>
+        <div class="rounded-xl bg-slate-900/90 p-3 border border-slate-800 space-y-1.5">
+          <div>├ Магазин #1: <b class="text-emerald-400">🌐 выделенный IP · 18 мс</b></div>
+          <div>├ Магазин #2: <b class="text-emerald-400">🌐 выделенный IP · 21 мс</b></div>
+          <div>├ Автозамена IP при сбое: <b>🟢 Активна</b></div>
+          <div>└ Шифрование токенов в БД: <b>🔐 Активно</b></div>
+        </div>
+        <div class="mt-3 text-[11px] text-slate-400">Каждому магазину выдаётся свой IP без повторов, а все сессии зашифрованы и изолированы.</div>
+      `
+    };
+
+    const FEATURES = [
+      { cat: 'sales', icon: '🎁', title: 'Выдача товаров 24/7', desc: 'Очереди ключей и аккаунтов, загрузка .txt, доп. комментарии (почта/инструкция) через |, предпросмотр следующего ключа и защита от двойного списания.' },
+      { cat: 'sales', icon: '🏁', title: 'Автоподтверждение', desc: 'Сам нажимает «Товар передан» с нужной задержкой, исключениями по лотам и ручной проверкой всех оплаченных заказов.' },
+      { cat: 'sales', icon: '♻️', title: 'Автовосстановление лотов', desc: 'Страхует витрину: если лот ушёл в «Продан», бот возвращает его обратно в продажу (Умный / Премиум / Бесплатно).' },
+      { cat: 'growth', icon: '⬆️', title: 'Авто-буст в топ', desc: 'Проверяет реальное место лота в категории, поднимает по порогу и дневному лимиту в ₽, поддерживает несколько «часов пик» с минутами.' },
+      { cat: 'growth', icon: '⏳', title: 'Напоминания о подтверждении', desc: 'Мягко пингует забывчивых покупателей (с ночным окном по МСК), чтобы деньги выходили из заморозки за часы вместо 7 дней.' },
+      { cat: 'growth', icon: '🤝', title: 'Приветствия и авто-статусы', desc: 'Встречает покупателя, благодарит после подтверждения, пишет после выдачи и сглаживает возвраты.' },
+      { cat: 'growth', icon: '🧠', title: 'Умные автоответы', desc: 'Отвечает покупателям по ключевым словам в чате 24/7 — закрывает типовые вопросы, пока вы спите.' },
+      { cat: 'growth', icon: '🗂', title: 'Быстрые шаблоны', desc: 'Отвечайте покупателям в 1 клик прямо из уведомлений Telegram без захода на сайт.' },
+      { cat: 'sales', icon: '📣', title: 'Гибкие оповещения', desc: 'Выбирайте, о каких событиях получать пуши (заказы, чаты, споры, отзывы) + тихий ночной режим без звука.' },
+      { cat: 'analytics', icon: '📈', title: 'Честная аналитика прибыли', desc: 'Считает реальную чистую прибыль после комиссий Playerok, расходов на буст и вашей закупочной себестоимости + CSV и ежедневная сводка.' },
+      { cat: 'analytics', icon: '🌐', title: 'Свой IP на каждый магазин', desc: 'Автоматически назначает уникальный быстрый IP каждому магазину с историей без повторов и автозаменой при сбое.' },
+      { cat: 'analytics', icon: '🔒', title: 'Шифрование и простота', desc: 'Токены зашифрованы в базе, строгая изоляция пользователей и понятные подсказки «Что делает каждая кнопка» в каждом разделе.' }
+    ];
+
+    const FAQS = [
+      { q: 'Нужен ли компьютер, чтобы бот работал?', a: 'Нет. Бот работает на облачном сервере 24/7, а всё управление, загрузка ключей, аналитика и ответы покупателям идут прямо с телефона в Telegram.' },
+      { q: 'Сколько магазинов можно подключить?', a: 'В едином тарифе «Полный доступ» (689 ₽ за 30 дней или 1 700 ₽ за 90 дней) можно подключить до 7 магазинов Playerok с полным функционалом без ограничений.' },
+      { q: 'Безопасно ли подключать несколько магазинов?', a: 'Да. Каждому магазину автоматически назначается отдельный быстрый IP (с автозаменой при сбое), а все токены хранятся в зашифрованном виде.' },
+      { q: 'Как выдаются аккаунты, если у поставщика есть доп. почта?', a: 'В очереди автовыдачи можно добавлять любые доп. комментарии через символ | (например, login:pass | Почта: mail@...) — бот красиво отформатирует сообщение покупателю.' },
+      { q: 'Как проходит оплата и подключение?', a: 'Выбираете 30 или 90 дней прямо в боте, оплачиваете через ЮMoney, СБП или карту РФ (ЮKassa), после чего мгновенно открывается авторизация первого магазина по почте.' },
+      { q: 'Если возникнет вопрос или ошибка, кто поможет?', a: 'Внутри бота есть кнопка «🐞 Баг-репорт» и прямая связь с поддержкой @entoniq — всё решается живым человеком, без шаблонных отписок.' }
+    ];
+
+    function renderPreview(key) {
+      const box = document.getElementById('preview-screen');
+      if (box) box.innerHTML = PREVIEWS[key] || PREVIEWS.delivery;
+      document.querySelectorAll('#preview-tabs button').forEach(btn => {
+        const active = btn.dataset.preview === key;
+        btn.className = active
+          ? 'tab-active rounded-xl border border-slate-700/80 px-2.5 py-2 text-xs font-semibold transition'
+          : 'rounded-xl border border-slate-800 bg-slate-900/70 px-2.5 py-2 text-xs font-semibold text-slate-300 transition hover:text-white';
+      });
+    }
+
+    function renderFeatures(cat) {
+      const grid = document.getElementById('features-grid');
+      if (!grid) return;
+      const list = cat === 'all' ? FEATURES : FEATURES.filter(f => f.cat === cat);
+      grid.innerHTML = list.map(f => `
+        <div class="glass rounded-2xl p-5 transition hover:border-cyan-400/35">
+          <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-slate-900 text-lg ring-1 ring-slate-800">${f.icon}</div>
+          <h3 class="text-base font-bold text-white">${f.title}</h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-slate-400">${f.desc}</p>
+        </div>
+      `).join('');
+      document.querySelectorAll('#feature-filters button').forEach(btn => {
+        const active = btn.dataset.cat === cat;
+        btn.className = active
+          ? 'tab-active rounded-xl border border-slate-700 px-3.5 py-1.5 text-xs font-semibold transition'
+          : 'rounded-xl border border-slate-800 bg-slate-900/70 px-3.5 py-1.5 text-xs font-semibold text-slate-300 transition hover:text-white';
+      });
+    }
+
+    function updateCalc() {
+      const orders = Number(document.getElementById('calc-orders').value || 15);
+      const check = Number(document.getElementById('calc-check').value || 250);
+      const hours = Math.round((orders * 4 * 30) / 60);
+      const payback = Math.max(1, Math.ceil(689 / Math.max(1, check)));
+      const rev = orders * check * 30;
+      document.getElementById('calc-orders-val').textContent = `${orders} заказов`;
+      document.getElementById('calc-check-val').textContent = `${check.toLocaleString('ru-RU')} ₽`;
+      document.getElementById('calc-hours').textContent = `~${hours} ч`;
+      document.getElementById('calc-payback').textContent = `${payback} зак.`;
+      document.getElementById('calc-rev').textContent = `${rev.toLocaleString('ru-RU')} ₽`;
+    }
+
+    function renderFaq() {
+      const wrap = document.getElementById('faq-list');
+      if (!wrap) return;
+      wrap.innerHTML = FAQS.map((item, idx) => `
+        <div class="glass overflow-hidden rounded-2xl">
+          <button type="button" data-faq="${idx}" class="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold text-white sm:text-base">
+            <span>${item.q}</span>
+            <span class="faq-arrow text-cyan-300 transition">+</span>
+          </button>
+          <div id="faq-body-${idx}" class="hidden border-t border-slate-800/80 px-5 py-4 text-sm leading-relaxed text-slate-300">${item.a}</div>
+        </div>
+      `).join('');
+      wrap.querySelectorAll('button[data-faq]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = btn.dataset.faq;
+          const body = document.getElementById(`faq-body-${idx}`);
+          const arrow = btn.querySelector('.faq-arrow');
+          if (!body) return;
+          const isHidden = body.classList.toggle('hidden');
+          if (arrow) arrow.textContent = isHidden ? '+' : '−';
+        });
+      });
+    }
+
+    document.querySelectorAll('#preview-tabs button').forEach(btn => {
+      btn.addEventListener('click', () => renderPreview(btn.dataset.preview));
+    });
+    document.querySelectorAll('#feature-filters button').forEach(btn => {
+      btn.addEventListener('click', () => renderFeatures(btn.dataset.cat));
+    });
+    document.getElementById('calc-orders').addEventListener('input', updateCalc);
+    document.getElementById('calc-check').addEventListener('input', updateCalc);
+
+    renderPreview('delivery');
+    renderFeatures('all');
+    updateCalc();
+    renderFaq();
+
+    const PAY_PLANS = {
+      '30': { title: 'Подписка на 30 дней', price: '689 ₽', link: 'https://t.me/zohanshop_bot?start=buy_30' },
+      '90': { title: 'Подписка на 90 дней (выгода 367 ₽)', price: '1 700 ₽', link: 'https://t.me/zohanshop_bot?start=buy_90' }
+    };
+    const payModal = document.getElementById('pay-modal');
+    function openPayModal(days) {
+      const p = PAY_PLANS[String(days)] || PAY_PLANS['30'];
+      document.getElementById('pay-modal-title').textContent = p.title;
+      document.getElementById('pay-modal-sub').innerHTML = `К оплате: <b class="text-cyan-300">${p.price}</b> · до 7 магазинов · все функции открыты`;
+      document.getElementById('pay-modal-link').href = p.link;
+      payModal.classList.remove('hidden');
+      payModal.classList.add('flex');
+    }
+    function closePayModal() {
+      payModal.classList.add('hidden');
+      payModal.classList.remove('flex');
+    }
+    document.querySelectorAll('button[data-open-pay]').forEach(btn => {
+      btn.addEventListener('click', () => openPayModal(btn.dataset.openPay));
+    });
+    document.getElementById('pay-modal-close').addEventListener('click', closePayModal);
+    payModal.addEventListener('click', (e) => { if (e.target === payModal) closePayModal(); });
+
+  </script>
+</body>
+</html>
